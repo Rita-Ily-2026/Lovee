@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для моей любимой Риты ❤️</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #2c2c2c;
+      margin: 0;
+      padding: 25px 15px;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Контейнер для падающих сердечек */
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      top: -10%;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Карточка с плавным появлением */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 28px 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      max-width: 500px;
+      width: 100%;
+      line-height: 1.65;
+      font-size: 16px;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .title {
+      font-size: 21px;
+      font-weight: bold;
+      color: #d62839;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    /* Пульсирующая финальная фраза */
+    .love {
+      margin-top: 28px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #e63946;
+      text-align: center;
+      animation: heartbeat 1.4s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.08); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="hearts"></div>
+
+  <div class="card">
+    <div class="title">Моя самая любимая девочка ✨</div>
+
+    <p>Я сделал эту маленькую страницу просто для того, чтобы ещё раз напомнить тебе, как сильно я тебя обожаю.</p>
+
+    <p>Ты — моё самое главное счастье и самый родной человек.</p>
+
+    <p>Рядом с тобой любой день становится теплее, светлее и спокойнее.</p>
+
+    <p>Я обожаю твою улыбку, твой голос и твой смех.</p>
+
+    <p>Обожаю то, как ты смотришь на меня, и каждую мелочь, которая делает тебя тобой.</p>
+
+    <p>Когда тебя нет рядом, мне тебя ужасно не хватает.</p>
+
+    <p>А когда мы вместе — мне больше ничего не нужно от этого мира, потому что всё самое лучшее уже держит меня за руку.</p>
+
+    <p>Спасибо тебе за то, что ты есть в моей жизни, за твою нежность, заботу и тепло.</p>
+
+    <p>Я безумно дорожу тобой и хочу, чтобы ты всегда знала: ты у меня самая красивая, самая добрая и самая невероятная.</p>
+
+    <div class="love">РИТА, Я ОЧЕНЬ ТЕБЯ ЛЮБЛЮ ❤️</div>
+  </div>
+
+  <script>
+    const container = document.getElementById('hearts');
+    const emojis = ['❤️', '💖', '💕', '💗', '✨'];
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 15 + 14) + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      container.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
